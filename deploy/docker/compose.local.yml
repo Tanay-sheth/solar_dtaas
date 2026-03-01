@@ -33,6 +33,9 @@ services:
   user1:
     image: mltooling/ml-workspace-minimal:0.13.2
     restart: unless-stopped
+    ports:
+      - "3000:3000"
+      - "5000:5000"
     volumes:
       - ${DTAAS_DIR}/files/common:/workspace/common
       - ${DTAAS_DIR}/files/${username1}:/workspace
@@ -47,6 +50,7 @@ services:
       - "traefik.enable=true"
       - "traefik.http.routers.u1.entryPoints=web"
       - "traefik.http.routers.u1.rule=PathPrefix(`/${username1}`) "
+      - "traefik.http.services.u1.loadbalancer.server.port=8080"
     networks:
       - users
 
